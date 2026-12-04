@@ -1,7 +1,7 @@
 {
   "name": "@istmx/skills",
-  "version": "2.1.1",
-  "description": "The Elite Agentic Orchestration & Enterprise SDLC Engine for Claude Code, Cursor, Windsurf, and Gemini. 70+ design presets, automated browser QA, full-stack architecture, and senior-dev efficiency.",
+  "version": "3.0.0",
+  "description": "Modular backend, architecture, systems, and engineering workflow skills for AI coding agents. Install individual skills into .agents/skills/ — https://skills.istmx.xyz",
   "type": "module",
   "bin": "bin/cli.js",
   "scripts": {
@@ -108,18 +108,18 @@
     "saas",
     "mvp",
     "enterprise",
-    "istm-architecture",
-    "istm-design",
-    "istm-animate",
-    "istm-system-design",
-    "istm-awwward-designer"
+    "istmx-architecture",
+    "istmx-clean-code",
+    "istmx-backend-patterns",
+    "istmx-tdd-verify",
+    "istmx-multi-agent"
   ],
   "author": "Aryan <roaringmoon07@gmail.com>",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/istmX/skills/issues"
   },
-  "homepage": "https://github.com/istmX/skills#readme",
+  "homepage": "https://skills.istmx.xyz",
   "dependencies": {
     "chalk": "^5.3.0",
     "prompts": "^2.4.2"

@@ -1,194 +1,110 @@
-<div align="center">
-  <h1>@istmx/skills</h1>
-  <p><b>The Elite Agentic Orchestration & Enterprise SDLC Engine</b></p>
-  <p><i>Transform Claude Code, Cursor, Windsurf, and Gemini into senior-level architects, design engineers, and autonomous QA testers.</i></p>
-  <br/>
-  <a href="https://istmx.dpdns.org">Website</a> • <a href="https://istmx.dpdns.org/docs">Documentation</a> • <a href="https://github.com/istmX/skills">GitHub</a> • <a href="https://www.npmjs.com/package/@istmx/skills">npm</a>
-</div>
+# `@istmx/skills`
 
-<br/>
+**Modular backend, architecture, systems, and engineering workflow skills for AI coding agents.**
 
-`@istmx/skills` is a deterministic, stack-agnostic **Agentic Operating System** designed to supercharge CLI-based agents like **Claude Code** and modern IDEs (Cursor, Windsurf, Gemini). It equips your AI with architectural blueprints, 70+ production-grade design presets, automated headless browser QA testing, and senior-developer efficiency ladders before writing a single line of code.
+Website: **[https://skills.istmx.xyz](https://skills.istmx.xyz)**
+
+Every skill in `@istmx/skills` is self-contained and installs directly into `.agents/skills/` (project-local `./.agents/skills/` or global `~/.agents/skills/`), so it works everywhere across modern AI coding agents without vendor lock-in.
 
 ---
 
-## ⚡ Quick Start
+## Install Any Skill Individually
 
-Initialize or upgrade `@istmx/skills` in your project root:
+There is no monolithic `init` dump. Install only the exact skill you need:
 
 ```bash
-npx @istmx/skills init
+# Prompts for Project (./.agents/skills/) or Global (~/.agents/skills/)
+npx @istmx/skills <skill-name>
+
+# Install directly to current project
+npx @istmx/skills <skill-name> --project
+
+# Install globally for all projects
+npx @istmx/skills <skill-name> --global
+
+# List all available skills and commands
+npx @istmx/skills --list
 ```
 
-The CLI automatically detects your environment—optimizing for **Claude Code**, **Cursor**, **Windsurf**, **Gemini**, **Cline**, and **Roo Code**—and injects the universal router, core orchestrators, and enterprise workflow suite directly into your harness rulebook.
-
 ---
 
-## 🧠 Master Router & Core Orchestrators (Day-Zero)
+## Core Engineering Skills (`istmx-*`)
 
-These master brains structure your entire application. They are **100% Stack Agnostic**—adapting seamlessly across Web (React, Next.js, Vue, Nuxt, SvelteKit), Mobile (iOS SwiftUI, Android Jetpack Compose, React Native, Expo, Flutter), and Backend (Node, Bun, FastAPI, Go, Rust).
-
-### 👑 The Apex Router
-* **`/istm <prompt>`** — *Universal NLP Router & Master Orchestrator*
-  * Evaluates your prompt, classifies domain intent, and automatically delegates execution to the optimal skill.
-  * **Example**:
-    ```bash
-    > /istm build me a real-time crypto exchange with live charts and dark mode
-    ```
-
-### 🏛️ The 4 Pillars of Architecture
-* **`/istm-architecture`** — *2-Track Full-Stack Architecture Engine*
-  * **Track 1 (Greenfield)**: Executes the Discovery Gate, interviews you to resolve unknown requirements, applies Smart Defaults, and scaffolds the 4 Pillars of Truth (`agents.md`, `architecture.md`, `design.md`, `project-overview.md`).
-  * **Track 2 (Brownfield / Existing Codebase)**: Zero-interrogation mode. Automatically scans `package.json`, runtime frameworks, live ORM schemas, and router trees to faithfully reverse-engineer the architecture with zero destructive overwrites.
-  * **Examples**:
-    ```bash
-    # Greenfield project from prompt
-    > /istm-architecture design an enterprise B2B SaaS platform with team permissions
-
-    # Reverse-engineer an existing codebase
-    > /istm-architecture --codebase
-    ```
-
-* **`/istm-design`** — *70+ Production Brand Presets, Archetypes & Image-to-Code*
-  * Reverse-engineers design systems from URLs or screenshots into precise tokens, and loads battle-tested brand blueprints (`linear`, `stripe`, `apple`, `vercel`, `supabase`, `porsche`, `claude`, etc.).
-  * **Examples**:
-    ```bash
-    # Apply Linear's exact near-black palette & typography
-    > /istm-design --preset=linear
-
-    # Build a landing page with Stripe's banking-grade tokens
-    > /istm-design build a billing settings page using preset stripe
-    ```
-
-* **`/istm-awwward-designer`** — *Awwwards-Winning Visual Universes*
-  * Constructs cinematic frontend experiences powered by the Paint Pipeline. Integrates WebGL, Canvas, custom shaders, and Awwwards-level interactive layouts.
-  * **Example**:
-    ```bash
-    > /istm-awwward-designer build a 3D interactive hardware showcase with smooth scrolling
-    ```
-
-* **`/istm-animate`** — *Design Engineering & Spring Physics Engine*
-  * Identifies motion opportunities and injects physics-based micro-interactions, spring curves (`stiffness: 100, damping: 20`), and hardware-accelerated transforms.
-  * **Example**:
-    ```bash
-    > /istm-animate add tactile magnetic hover physics and entry staggers to hero components
-    ```
-
-* **`/istm-system-design`** — *Backend Architect, Database Schemas & APIs*
-  * Generates production-ready database schemas (Prisma, Drizzle, SQL), strict Zod validation pipelines, and type-safe server actions.
-  * **Example**:
-    ```bash
-    > /istm-system-design create a multi-tenant PostgreSQL schema with role-based access control
-    ```
-
----
-
-## 🛠️ Enterprise Workflow Suite (Day-to-Day)
-
-Stop chatting blindly with your AI. Use these deterministic commands to execute safe, heavily-guarded daily development:
-
-| Command | Role | Description & Example Prompt |
+### Architecture, Planning & Multi-Agent Orchestration
+| Skill | Install Command | What It Does |
 |---|---|---|
-| **`/istm-craft`** | Feature Architect | Enforces **One-Spec-At-A-Time** planning.<br/>`> /istm-craft spec out the Stripe subscription checkout modal` |
-| **`/istm-develop`** | Execution Engine | Builds production code with anti-laziness gates and Git guardrails.<br/>`> /istm-develop implement the checkout modal from spec 0001` |
-| **`/istm-debug`** | Root-Cause Investigator | Employs the **7-Rung Efficiency Ladder** & Grep-All-Callers tracing.<br/>`> /istm-debug session token drops during WebSocket reconnection` |
-| **`/istm-qa`** | Automated Browser QA | Automated headless browser testing (Playwright) across responsive viewports.<br/>`> /istm-qa test the pricing table on mobile 375px and desktop 1440px` |
-| **`/istm-cso`** | Security Officer | Deep scans API routes and dependencies for auth leaks and injection risks.<br/>`> /istm-cso scan authentication middleware and database queries` |
-| **`/istm-gain`** | Performance Optimizer | Profiles bundle sizes, renders, and Largest Contentful Paint (LCP).<br/>`> /istm-gain optimize client bundle and lazy-load heavy chart dependencies` |
-| **`/istm-debt`** | Debt Harvester | Harvests deliberate shortcuts into structured `ISTM-DEBT.md` ledgers.<br/>`> /istm-debt generate a debt ledger for all deferred optimizations` |
-| **`/istm-review`** | Code Reviewer | Rigorous pre-merge code review and diff inspection.<br/>`> /istm-review audit the auth pull request for edge cases and regressions` |
-| **`/istm-ship`** | Release Engine | Verifies tests, runs QA, and drafts production PRs and changelogs.<br/>`> /istm-ship run test suites, verify browser QA, and draft a release PR` |
-| **`/istm-autoplan`** | Sprint Planner | Multi-stage autonomous sprint planning and work queue breakdown.<br/>`> /istm-autoplan break down Q3 roadmap milestones into actionable tasks` |
-| **`/istm-test`** | Test Generator | Generates comprehensive unit, integration, and E2E test suites.<br/>`> /istm-test write Vitest integration tests for the checkout webhook` |
+| `istmx-architecture` | `npx @istmx/skills istmx-architecture` | Inspects or scaffolds root `project-overview.md`, `architecture.md`, and **non-destructive `AGENTS.md`** (preserves Expo/Next.js framework instructions via markers) |
+| `istmx-brainstorming` | `npx @istmx/skills istmx-brainstorming` | Socratic intent discovery, approach trade-offs, design doc gate, and builder verification |
+| `istmx-planning` | `npx @istmx/skills istmx-planning` | Bite-sized implementation plans, task execution loop, and progress ledgers |
+| `istmx-multi-agent` | `npx @istmx/skills istmx-multi-agent` | Subagent-driven development, parallel dispatch, worktree isolation, scope locks, and dual review |
+| `istmx-diagnose-agent` | `npx @istmx/skills istmx-diagnose-agent` | Forensic agent session diagnostics, stumbles, repeated work, and token/cost analysis |
+| `istmx-harness-audit` | `npx @istmx/skills istmx-harness-audit` | AI agent harness audit across 6 Software Factory Stations and L0–L5 Autonomy Ladder |
+
+### Code Quality, Testing & Review
+| Skill | Install Command | What It Does |
+|---|---|---|
+| `istmx-clean-code` | `npx @istmx/skills istmx-clean-code` | Clean code naming, focused functions, error handling, code smells, and Kent Beck simple design |
+| `istmx-refactoring` | `npx @istmx/skills istmx-refactoring` | Safe green-to-green refactoring, smell catalog, simplifying conditionals, and parallel change |
+| `istmx-legacy-code` | `npx @istmx/skills istmx-legacy-code` | Legacy change algorithm, object/sprout/wrap seams, characterization tests, and dependency breaking |
+| `istmx-pragmatic-eng` | `npx @istmx/skills istmx-pragmatic-eng` | Orthogonality, tracer bullets, Design by Contract, reversibility, and estimation |
+| `istmx-tdd-verify` | `npx @istmx/skills istmx-tdd-verify` | Iron-Law TDD, systematic root-cause debugging, 3-fix breaker, and fresh verification gate |
+| `istmx-code-review` | `npx @istmx/skills istmx-code-review` | SHA-bounded code review, technical pushback, ADRs, design docs, and `review_checklist.py` |
+
+### Backend, Systems, Data, Security & Ops
+| Skill | Install Command | What It Does |
+|---|---|---|
+| `istmx-backend-patterns` | `npx @istmx/skills istmx-backend-patterns` | Scaling thresholds, DB/API/distributed patterns, failure recovery, `analyze_schema.py`, and `capacity_calculator.py` |
+| `istmx-system-design` | `npx @istmx/skills istmx-system-design` | 4-step system design, capacity/estimation math, building blocks, DB scaling, and worked examples |
+| `istmx-ddia-systems` | `npx @istmx/skills istmx-ddia-systems` | Data models, storage engines, replication, partitioning, transactions, batch/stream, and chaos engineering |
+| `istmx-ddd` | `npx @istmx/skills istmx-ddd` | Domain-Driven Design: ubiquitous language, bounded contexts, aggregates, domain events, and strategic design |
+| `istmx-postgres-design` | `npx @istmx/skills istmx-postgres-design` | PostgreSQL table design, indexing, partitioning, and SQL optimization patterns |
+| `istmx-security-audit` | `npx @istmx/skills istmx-security-audit` | Auth/session hardening, vulnerability patterns, compliance, security headers, and secret/auth scan scripts |
+| `istmx-devops` | `npx @istmx/skills istmx-devops` | CI/CD pipelines, Docker, Kubernetes, rollbacks, observability, incident triage, and deployment risk scripts |
+| `istmx-ml-engineering` | `npx @istmx/skills istmx-ml-engineering` | Classical ML, dataset triage, RAG, fine-tuning, evals, and GPU memory estimation scripts |
+| `istmx-tech-docs` | `npx @istmx/skills istmx-tech-docs` | Developer documentation, API references, procedures, release notes, and doc audit checklists |
+| `istmx-team-topologies` | `npx @istmx/skills istmx-team-topologies` | Conway's law, 4 team types, interaction modes, cognitive load, and fracture planes |
 
 ---
 
-## 🎨 70+ Production Design Presets (`--preset=<name>`)
+## Workflow Skills (`istm-workflow`)
 
-Never start a design system from scratch or let AI guess your styles. `@istmx/skills` includes **70+ reverse-engineered, production-grade Design System blueprints** extracted from the world's most iconic digital products.
-
-### ⚙️ How It Works Under the Hood:
-1. **Curated Blueprint Library**: Every preset in `istm-design/presets/<name>/DESIGN.md` contains the exact color tokens (canvas, surfaces, ink, borders), typography hierarchy (font stacks, sizes, negative letter-spacing), motion physics (spring curves, damping, duration), and component radius rules.
-2. **Instant Token Compilation**: When you pass `--preset=<name>` (or name a brand in your prompt), the AI instantly loads those tokens and locks them into your project's `.istm-context/design.md`.
-3. **Deterministic UI Code**: Every component generated by `/istm-design` or `/istm-develop` strictly uses these tokens with clean Tailwind v4 semantic classes (`bg-background`, `text-foreground`, `border-border`), ensuring a 100% faithful aesthetic with zero AI slop.
-
-### 🌟 Popular Presets Matrix:
-
-| Domain | Popular Presets (`--preset=<name>`) | Signature Aesthetic |
-|---|---|---|
-| **Developer Tools** | `linear`, `vercel`, `supabase`, `raycast`, `posthog`, `warp` | Near-black canvases, lavender/emerald accents, negative-tracking type, dense UIs |
-| **Fintech & Banking** | `stripe`, `wise`, `coinbase`, `binance`, `revolut` | Slate blue foundations, high-contrast typography, precision 4px radius inputs |
-| **AI & RAG Platforms** | `claude`, `cursor`, `cohere`, `mistral`, `ollama`, `xai` | Warm paper / deep dark surfaces, terminal monospace, thinking-model layouts |
-| **Productivity & Canvas**| `figma`, `notion`, `framer`, `miro`, `airtable`, `cal` | Clean white/charcoal canvases, flexible grid systems, fluid micro-interactions |
-| **Luxury & Automotive** | `porsche`, `ferrari`, `bugatti`, `lamborghini`, `bmw-m` | Ultra-deep black surfaces, high-contrast metallic accents, cinematic typography |
-| **Consumer & Lifestyle** | `apple`, `airbnb`, `spotify`, `shopify`, `nike`, `uber` | Refined spatial padding, SF Pro / circular fonts, hardware-accelerated transitions |
-
-### 💡 Example Usages:
+Install any day-to-day workflow skill individually:
 
 ```bash
-# 1. Direct Flag Usage: Instantly load Linear's exact tokens into .istm-context/design.md
-> /istm-design --preset=linear
-
-# 2. Direct Flag Usage: Scaffold a Stripe-style checkout with banking-grade tokens
-> /istm-design --preset=stripe
-
-# 3. Conversational Prompt: Build a page directly with a preset aesthetic
-> /istm-design build a modern developer dashboard using preset supabase
-
-# 4. Conversational Prompt: Create a luxury landing page using preset porsche
-> /istm-design create a sleek product showcase using preset porsche
+npx @istmx/skills istm-craft
+npx @istmx/skills istm-develop
+npx @istmx/skills istm-debug
+npx @istmx/skills istm-audit
+npx @istmx/skills istm-check
+npx @istmx/skills istm-cso
+npx @istmx/skills istm-test
+npx @istmx/skills istm-qa
+npx @istmx/skills istm-review
+npx @istmx/skills istm-eng-review
+npx @istmx/skills istm-scope
+npx @istmx/skills istm-autoplan
+npx @istmx/skills istm-debt
+npx @istmx/skills istm-gain
+npx @istmx/skills istm-health
+npx @istmx/skills istm-document
+npx @istmx/skills istm-design-review
+npx @istmx/skills istm-sync
+npx @istmx/skills istm-release
+npx @istmx/skills istm-ship
 ```
 
-*(You can also browse the full catalog anytime in [`istm-design/presets/catalog.md`](istm-design/presets/catalog.md)).*
+---
+
+## Root Architecture Truth (`istmx-architecture`)
+
+Instead of hidden context folders, `istmx-architecture` manages three root-level files in your repository:
+- `project-overview.md` — product vision, domain entities, and core journeys
+- `architecture.md` — tech stack, module boundaries, schemas, and active flows
+- `AGENTS.md` — operational rules wrapped in `<!-- istmx-architecture:start -->` and `<!-- istmx-architecture:end -->` so existing framework instructions (e.g., Expo, Next.js) are never overwritten.
 
 ---
 
-## 💎 Engineering Excellence & Architectural Standards
-
-`@istmx/skills` guarantees production-grade quality across every generated feature through core engineering standards:
-
-* **Complete Multi-Layered Storytelling**: Constructs rich, full-depth landing pages and application flows—complete with asymmetrical bento feature showcases, interactive sandboxes, verified metrics, pricing comparison matrices, and high-craft footers.
-* **Deterministic Token & Motion Harmonization**: Synchronizes bespoke color tokens, strict typography scales, and spring physics (`stiffness: 100, damping: 20`) seamlessly across all UI components.
-* **Modern Semantic Styling & Accessible Atoms**: Enforces clean Tailwind v4 semantic utility tokens (`bg-background`, `text-foreground`, `border-border`) paired with accessible Shadcn UI / Radix primitives.
-* **Stack-Idiomatic Architecture**: Deeply respects your project's chosen framework conventions (Next.js App Router `app/`, Nuxt, Vite, SvelteKit, Flutter), automatically adapting to existing project structures.
-* **Compiler-Grade Type Safety**: Generates strictly typed domain models, discriminated unions, and end-to-end Zod inference with zero type shortcuts.
-* **Full-Fidelity Production Code**: Clean, self-documenting, and complete code with zero placeholders or truncated functions—ready to ship directly to production.
-
----
-
-## 📁 The `.istm-context` 4 Pillars of Truth
-
-When an orchestrator runs, it centralizes all knowledge into `.istm-context/`:
-
-```
-.istm-context/
-├── agents.md             # Operational brain, memory rules, and coding standards
-├── architecture.md       # Database schemas, API routes, and backend architecture
-├── design.md             # UI tokens, color palette, typography scale, motion specs
-├── project-overview.md   # Business logic, product requirements, and user journeys
-├── specs/                # Atomic, feature-specific implementation specifications
-└── docs/                 # Cached documentation from live web lookups
-```
-
-Before generating a line of code, every agent reads this directory, guaranteeing 100% architectural alignment and zero hallucinations.
-
----
-
-## 🤝 Contributing & Community
-
-We are building the definitive open-source AI orchestration engine to end the era of generic AI code scaffolding.
-
-- ⭐️ **Star the repo** to support the project.
-- 🐛 **Report Issues** or suggest new framework adapters.
-- 💻 **Submit Pull Requests** to expand our design presets or workflow tools.
-
-Please review our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before contributing.
-
-**Author:** Aryan  
-**License:** [MIT License](LICENSE)
-
----
-<!-- SEO Metadata (DO NOT REMOVE) -->
-<!-- 
-Keywords: Claude Code skills, Claude Code agents, Claude Code vs Cursor, AI coding agent framework, open source agentic skills, enterprise SDLC AI, automated browser QA, playwright AI testing, linear design system, stripe design tokens, tailwind v4 semantic tokens, shadcn ui agent, cursor rules, .cursorrules alternative, AGENTS.md standard, full stack AI architecture, Next.js 15 AI agent, headless browser testing agent, security audit AI agent, agentic workflow tools
--->
+## Links
+- **Website**: [https://skills.istmx.xyz](https://skills.istmx.xyz)
+- **Repository**: [https://github.com/istmX/skills](https://github.com/istmX/skills)
+- **License**: MIT

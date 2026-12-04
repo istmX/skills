@@ -1,240 +1,173 @@
 #!/usr/bin/env node
 
-import fs from 'fs/promises';
-import path from 'path';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import chalk from 'chalk';
 import prompts from 'prompts';
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const SKILLS_ROOT = path.join(__dirname, '..');
 
-const CORE_SKILLS = [
-  'istm-architecture',
-  'istm-awwward-designer',
-  'istm-design',
-  'istm-system-design',
-  'istm-animate'
+const STANDALONE_SKILLS = [
+  { name: 'istmx-architecture', desc: 'Root project-overview.md, architecture.md, non-destructive AGENTS.md & clean architecture', dir: 'istmx-architecture' },
+  { name: 'istmx-brainstorming', desc: 'Socratic intent discovery, approach trade-offs & design doc hard gate', dir: 'istmx-brainstorming' },
+  { name: 'istmx-planning', desc: 'Bite-sized implementation plans, task execution & progress ledgers', dir: 'istmx-planning' },
+  { name: 'istmx-clean-code', desc: 'Clean code rules, naming, functions, smells, error handling & Kent Beck style', dir: 'istmx-clean-code' },
+  { name: 'istmx-tdd-verify', desc: 'Iron-Law TDD, systematic debugging, characterization tests & verification gate', dir: 'istmx-tdd-verify' },
+  { name: 'istmx-multi-agent', desc: 'Subagent-driven development, parallel dispatch, worktrees & dual review', dir: 'istmx-multi-agent' },
+  { name: 'istmx-code-review', desc: 'SHA-bounded code review, technical pushback & senior engineering checklists', dir: 'istmx-code-review' },
+  { name: 'istmx-backend-patterns', desc: 'Backend architecture, scaling thresholds, DB/API patterns & capacity scripts', dir: 'istmx-backend-patterns' },
+  { name: 'istmx-ddia-systems', desc: 'Data-intensive systems, storage engines, replication, transactions & stability', dir: 'istmx-ddia-systems' },
+  { name: 'istmx-security-audit', desc: 'Auth/session hardening, vulnerability patterns, compliance & secret scans', dir: 'istmx-security-audit' },
+  { name: 'istmx-devops', desc: 'CI/CD pipelines, Docker, Kubernetes, rollbacks, observability & risk scripts', dir: 'istmx-devops' },
+  { name: 'istmx-harness-audit', desc: 'AI coding-agent harness audit, 6 factory stations & L0-L5 autonomy ladder', dir: 'istmx-harness-audit' },
+  { name: 'istmx-system-design', desc: '4-step system design, capacity math, building blocks & worked examples', dir: 'istmx-system-design' },
+  { name: 'istmx-ddd', desc: 'Domain-Driven Design: bounded contexts, aggregates, events & strategic design', dir: 'istmx-ddd' },
+  { name: 'istmx-refactoring', desc: 'Safe green-to-green refactoring, smell catalog & simplifying conditionals', dir: 'istmx-refactoring' },
+  { name: 'istmx-pragmatic-eng', desc: 'Orthogonality, tracer bullets, Design by Contract, reversibility & estimation', dir: 'istmx-pragmatic-eng' },
+  { name: 'istmx-legacy-code', desc: 'Legacy change algorithm, seams, characterization tests & dependency breaking', dir: 'istmx-legacy-code' },
+  { name: 'istmx-ml-engineering', desc: 'ML pipelines, dataset triage, RAG, fine-tuning, evals & GPU memory scripts', dir: 'istmx-ml-engineering' },
+  { name: 'istmx-tech-docs', desc: 'Developer docs, API references, procedures, release notes & doc audits', dir: 'istmx-tech-docs' },
+  { name: 'istmx-team-topologies', desc: 'Conway law, 4 team types, interaction modes, cognitive load & fracture planes', dir: 'istmx-team-topologies' },
+  { name: 'istmx-diagnose-agent', desc: 'Forensic agent session diagnostics, stumbles, repeated work & cost analysis', dir: 'istmx-diagnose-agent' },
+  { name: 'istmx-postgres-design', desc: 'PostgreSQL table design, indexing, partitioning & SQL optimization patterns', dir: 'istmx-postgres-design' }
 ];
 
-async function main() {
-  const logo = `
- ${chalk.cyan('██╗')}${chalk.magenta('███████╗')}${chalk.cyan('████████╗')}${chalk.magenta('███╗   ███╗')}
- ${chalk.cyan('██║')}${chalk.magenta('██╔════╝')}╚══${chalk.cyan('██╔')}══╝${chalk.magenta('████╗ ████║')}
- ${chalk.cyan('██║')}${chalk.magenta('███████╗')}   ${chalk.cyan('██║')}   ${chalk.magenta('██╔████╔██║')}
- ${chalk.cyan('██║')}╚════${chalk.magenta('██║')}   ${chalk.cyan('██║')}   ${chalk.magenta('██║')}╚██╔╝${chalk.cyan('██║')}
- ${chalk.cyan('██║')}${chalk.magenta('███████║')}   ${chalk.cyan('██║')}   ${chalk.magenta('██║')} ╚═╝ ${chalk.cyan('██║')}
- ╚═╝╚══════╝   ╚═╝   ╚═╝     ╚═╝
-   ${chalk.bold.white('S   K   I   L   L   S')}
-  `;
-  
-  console.log(logo);
-  console.log(chalk.dim('   The master context orchestrator for AI coding agents.\n'));
+async function discoverSkills() {
+  const skills = [];
 
-  const cwd = process.cwd();
-  let autoDetectedHarness = null;
-  
-  if (process.env.TERM_PROGRAM === 'cursor') autoDetectedHarness = '.cursorrules';
-  if (process.env.TERM_PROGRAM === 'Windsurf') autoDetectedHarness = '.windsurfrules';
-  
+  for (const item of STANDALONE_SKILLS) {
+    const fullPath = path.join(SKILLS_ROOT, item.dir);
+    try {
+      await fs.access(path.join(fullPath, 'SKILL.md'));
+      skills.push({ ...item, sourcePath: fullPath, group: 'Core' });
+    } catch {
+      // Skip if missing
+    }
+  }
+
+  const workflowRoot = path.join(SKILLS_ROOT, 'istm-workflow');
   try {
-    const files = await fs.readdir(cwd);
-    if (files.includes('.gemini')) autoDetectedHarness = 'GEMINI.md';
-    if (files.includes('.claude')) autoDetectedHarness = 'CLAUDE.md';
-    if (files.includes('.windsurf')) autoDetectedHarness = '.windsurfrules';
-    if (files.includes('.cursor')) autoDetectedHarness = '.cursorrules';
-    if (files.includes('.cline')) autoDetectedHarness = '.clinerules';
-  } catch (err) {}
-
-  const harnessChoices = [];
-  if (autoDetectedHarness) {
-    harnessChoices.push({ title: `Auto-Detect (${autoDetectedHarness})`, value: autoDetectedHarness, selected: true });
-  }
-  harnessChoices.push(
-    { title: chalk.bold.blue('Claude Code') + chalk.dim(' (CLAUDE.md)'), value: 'CLAUDE.md', selected: autoDetectedHarness === 'CLAUDE.md' },
-    { title: chalk.bold.green('OpenAI Codex / Opencode') + chalk.dim(' (AGENTS.md)'), value: 'AGENTS.md', selected: autoDetectedHarness === 'AGENTS.md' },
-    { title: chalk.bold.cyan('Gemini Antigravity CLI') + chalk.dim(' (GEMINI.md)'), value: 'GEMINI.md', selected: autoDetectedHarness === 'GEMINI.md' },
-    { title: chalk.bold.white('Cursor') + chalk.dim(' (.cursorrules)'), value: '.cursorrules', selected: autoDetectedHarness === '.cursorrules' },
-    { title: chalk.bold.magenta('Windsurf') + chalk.dim(' (.windsurfrules)'), value: '.windsurfrules', selected: autoDetectedHarness === '.windsurfrules' },
-    { title: chalk.bold.yellow('Roo Code / Cline') + chalk.dim(' (.clinerules)'), value: '.clinerules', selected: autoDetectedHarness === '.clinerules' },
-    { title: chalk.bold.white('GitHub Copilot') + chalk.dim(' (.github/copilot-instructions.md)'), value: '.github/copilot-instructions.md', selected: false },
-    { title: chalk.bold.gray('Other AI Agents') + chalk.dim(' (AGENTS.md)'), value: 'AGENTS.md', selected: false }
-  );
-
-  const response = await prompts([
-    {
-      type: 'multiselect',
-      name: 'targetHarnesses',
-      message: 'Which AI Agent Harnesses are you targeting? (Space to select)',
-      instructions: false,
-      choices: harnessChoices,
-      min: 1
-    }
-  ]);
-
-  if (!response.targetHarnesses || response.targetHarnesses.length === 0) {
-    console.log(chalk.red('\nInstallation cancelled by user.'));
-    process.exit(1);
-  }
-
-  /** Deduplicate selected harnesses in case they selected Auto-Detect and the explicit one */
-  const harnessesToInstall = [...new Set(response.targetHarnesses)];
-
-  console.log(chalk.cyan('\n⚙ Installing full @istmx/skills suite...'));
-
-  const targetDir = cwd;
-  const contextDir = path.join(targetDir, '.istm-context');
-  
-  /**
-   * ==========================================
-   * STEP 1: Global Context Scaffolding
-   * ==========================================
-   * Initializing the shared `.istm-context` directory and copying all core skill blueprints.
-   */
-  console.log(chalk.green(`✓ Scaffolding .istm-context/ blueprints...`));
-  
-  try { await fs.mkdir(contextDir, { recursive: true }); } catch (err) {}
-  
-  /** Always create the agents.md root file if it doesn't exist */
-  const agentsMdPath = path.join(contextDir, 'agents.md');
-  try { 
-    await fs.access(agentsMdPath);
-  } catch (err) {
-    try { 
-      await fs.writeFile(agentsMdPath, `# @istmx/skills Runtime Memory\n\nThis file will be hydrated by the master orchestrator.`); 
-    } catch (err) {
-      console.log(chalk.red(`  - Failed to write agents.md: ${err.message}`));
-    }
-  }
-  
-  /** Copy all core skills context templates into .istm-context */
-  for (const skill of CORE_SKILLS) {
-    try { 
-      await fs.cp(path.join(SKILLS_ROOT, skill), path.join(contextDir, skill), { recursive: true }); 
-      console.log(chalk.dim(`  - Scaffolded ${skill} in .istm-context`));
-    } catch(e) {
-      console.log(chalk.red(`  - Failed to scaffold ${skill} in .istm-context: ${e.message}`));
-    }
-  }
-  
-  /**
-   * ==========================================
-   * STEP 2: Harness Injection Loop
-   * ==========================================
-   */
-  for (const harness of harnessesToInstall) {
-    console.log(chalk.cyan(`\n⚙ Configuring ${chalk.bold(harness)}...`));
-    
-    let workflowTarget = path.join(targetDir, '.agents', 'skills');
-    if (harness === '.cursorrules') workflowTarget = path.join(targetDir, '.cursor', 'rules');
-    if (harness === 'GEMINI.md') workflowTarget = path.join(targetDir, '.gemini', 'skills');
-    if (harness === '.windsurfrules') workflowTarget = path.join(targetDir, '.windsurf', 'rules');
-
-    try { await fs.mkdir(workflowTarget, { recursive: true }); } catch (err) {}
-
-    /** 1. Append the pointer to the root harness file without overwriting */
-    const harnessPath = path.join(targetDir, harness);
-    const pointerLine = `\n\n# @istmx/skills Context\n@.istm-context/agents.md\n`;
-    try {
-      if (harness.includes('/')) {
-        await fs.mkdir(path.dirname(harnessPath), { recursive: true });
-      }
-      let currentContent = '';
-      try { currentContent = await fs.readFile(harnessPath, 'utf8'); } catch (e) {}
-      
-      if (!currentContent.includes('.istm-context/agents.md')) {
-        await fs.appendFile(harnessPath, currentContent ? pointerLine : `# AI Harness\n${pointerLine}`);
-        console.log(chalk.dim(`  - Appended .istm-context pointer to ${harness}`));
-      } else {
-        console.log(chalk.dim(`  - Pointer already exists in ${harness}`));
-      }
-    } catch (err) {}
-
-    /** 2. Inject the Universal NLP Router (/istm) */
-    const routerPath = path.join(SKILLS_ROOT, 'istm', 'SKILL.md');
-    try {
-      if (harness === '.cursorrules') {
-        await fs.copyFile(routerPath, path.join(workflowTarget, 'istm.mdc'));
-      } else {
-        await fs.cp(path.join(SKILLS_ROOT, 'istm'), path.join(workflowTarget, 'istm'), { recursive: true });
-      }
-      console.log(chalk.dim(`  - Injected Master Router (/istm)`));
-    } catch (err) {
-      console.log(chalk.red(`  - Failed to inject Master Router: ${err.message}`));
-    }
-    
-    /** 3. Inject ALL Core Orchestrator Skills */
-    for (const skill of CORE_SKILLS) {
+    const entries = await fs.readdir(workflowRoot, { withFileTypes: true });
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      if (!entry.isDirectory()) continue;
+      const skillPath = path.join(workflowRoot, entry.name);
       try {
-        if (harness === '.cursorrules') {
-          await fs.copyFile(path.join(SKILLS_ROOT, skill, 'SKILL.md'), path.join(workflowTarget, `${skill}.mdc`));
-        } else {
-          await fs.cp(path.join(SKILLS_ROOT, skill), path.join(workflowTarget, skill), { recursive: true });
-        }
-        console.log(chalk.dim(`  - Injected ${skill}`));
-      } catch (err) {
-        console.log(chalk.red(`  - Failed to inject ${skill}: ${err.message}`));
+        await fs.access(path.join(skillPath, 'SKILL.md'));
+        skills.push({
+          name: entry.name,
+          desc: 'Workflow skill',
+          sourcePath: skillPath,
+          group: 'Workflow'
+        });
+      } catch {
+        // Skip directories without SKILL.md
       }
     }
-
-    /** 4. ALWAYS Inject Workflow Tools (/istm-craft, /istm-develop, etc.) */
-    const workflowSource = path.join(SKILLS_ROOT, 'istm-workflow');
-    try {
-      const dirs = await fs.readdir(workflowSource, { withFileTypes: true });
-      for (const dirent of dirs) {
-        if (dirent.isDirectory()) {
-          const sourceDir = path.join(workflowSource, dirent.name);
-          try {
-            if (harness === '.cursorrules') {
-              await fs.copyFile(path.join(sourceDir, 'SKILL.md'), path.join(workflowTarget, `${dirent.name}.mdc`));
-            } else {
-              await fs.cp(sourceDir, path.join(workflowTarget, dirent.name), { recursive: true });
-            }
-            console.log(chalk.dim(`  - Injected ${dirent.name}`));
-          } catch (e) {
-            console.log(chalk.red(`  - Failed to inject ${dirent.name}: ${e.message}`));
-          }
-        }
-      }
-    } catch (err) {
-      console.log(chalk.red(`  - Failed to inject workflow tools: ${err.message}`));
-    }
+  } catch {
+    // Skip if istm-workflow is absent
   }
 
-  console.log(chalk.bold.magenta('\n✨ Full Suite Initialization Complete!'));
-  console.log(`Your AI is now powered by the full ${chalk.bold('@istmx/skills')} Operating System.`);
-  
-  console.log('\n' + chalk.bold('🚀 God Mode is active. Try your first prompt:'));
-  console.log(chalk.cyan(`> /istm build me a sleek dashboard\n`));
-  
-  console.log(chalk.bold('🛠 Available Skills & Slash Commands:'));
-  console.log('  ' + chalk.bold('Master Router:'));
-  console.log('    - ' + chalk.cyan('/istm') + '                  (Universal NLP Router & Master Orchestrator)');
-  console.log('  ' + chalk.bold('Core Orchestrators:'));
-  console.log('    - ' + chalk.cyan('/istm-architecture') + '     (Full-Stack Architecture & 4 Pillars)');
-  console.log('    - ' + chalk.cyan('/istm-awwward-designer') + ' (GSAP/WebGL Motion & Premium UI)');
-  console.log('    - ' + chalk.cyan('/istm-design') + '           (Bespoke UI Design Tokens & Styling)');
-  console.log('    - ' + chalk.cyan('/istm-system-design') + '    (Database Schemas, APIs, ORM)');
-  console.log('    - ' + chalk.cyan('/istm-animate') + '          (Hardware-Accelerated Motion & Curves)');
-  console.log('  ' + chalk.bold('Day-to-Day Workflow Suite:'));
-  console.log('    - ' + chalk.cyan('/istm-craft') + '            (Plan a new feature spec)');
-  console.log('    - ' + chalk.cyan('/istm-develop') + '          (Write feature implementation code)');
-  console.log('    - ' + chalk.cyan('/istm-debug') + '            (7-Rung Efficiency Ladder & root cause fixes)');
-  console.log('    - ' + chalk.cyan('/istm-audit') + '            (Deep multi-layer tech debt scan)');
-  console.log('    - ' + chalk.cyan('/istm-qa') + '               (Automated headless browser & visual QA testing)');
-  console.log('    - ' + chalk.cyan('/istm-cso') + '              (Chief Security Officer vulnerability scan)');
-  console.log('    - ' + chalk.cyan('/istm-health') + '           (Codebase health & architecture drift score)');
-  console.log('    - ' + chalk.cyan('/istm-gain') + '             (Performance & bundle optimization)');
-  console.log('    - ' + chalk.cyan('/istm-debt') + '             (Harvest & track deliberate code debt)');
-  console.log('    - ' + chalk.cyan('/istm-review') + '           (Pre-merge code & diff audit)');
-  console.log('    - ' + chalk.cyan('/istm-ship') + '             (Autonomous release & changelog generator)');
-  console.log('    - ' + chalk.cyan('/istm-test') + '             (Generate comprehensive test suites)');
-  
-  console.log('\n📚 Documentation & Repo: ' + chalk.dim('https://github.com/istmX/skills\n'));
+  return skills;
 }
 
-main().catch(err => {
+function parseArgs(argv) {
+  const flags = { global: false, project: false, list: false, help: false };
+  const requestedSkills = [];
+
+  for (const arg of argv) {
+    if (arg === 'install') continue;
+    if (arg === '--global' || arg === '-g') flags.global = true;
+    else if (arg === '--project' || arg === '-p') flags.project = true;
+    else if (arg === '--list' || arg === '-l') flags.list = true;
+    else if (arg === '--help' || arg === '-h') flags.help = true;
+    else if (!arg.startsWith('-')) requestedSkills.push(arg);
+  }
+
+  return { flags, requestedSkills };
+}
+
+function printCatalog(skills) {
+  console.log(chalk.bold('\n@istmx/skills — Modular Engineering Skills (https://skills.istmx.xyz)\n'));
+  console.log('Install any skill directly:');
+  console.log(chalk.cyan('  npx @istmx/skills <skill-name>             ') + chalk.dim('(prompts for Global or Project)'));
+  console.log(chalk.cyan('  npx @istmx/skills <skill-name> --project   ') + chalk.dim('(installs to ./.agents/skills/<skill>)'));
+  console.log(chalk.cyan('  npx @istmx/skills <skill-name> --global    ') + chalk.dim('(installs to ~/.agents/skills/<skill>)\n'));
+
+  console.log(chalk.bold('Core Skills (istmx-*):'));
+  for (const s of skills.filter((x) => x.group === 'Core')) {
+    console.log(`  ${chalk.cyan(`npx @istmx/skills ${s.name}`.padEnd(42))} ${chalk.dim(s.desc)}`);
+  }
+
+  const workflow = skills.filter((x) => x.group === 'Workflow');
+  if (workflow.length > 0) {
+    console.log(chalk.bold('\nWorkflow Skills (istm-workflow):'));
+    for (const s of workflow) {
+      console.log(`  ${chalk.cyan(`npx @istmx/skills ${s.name}`)}`);
+    }
+  }
+
+  console.log('\nDocs: ' + chalk.dim('https://skills.istmx.xyz\n'));
+}
+
+async function main() {
+  const skills = await discoverSkills();
+  const { flags, requestedSkills } = parseArgs(process.argv.slice(2));
+
+  if (flags.help || flags.list || requestedSkills.length === 0) {
+    printCatalog(skills);
+    return;
+  }
+
+  const selectedSkills = [];
+  for (const name of requestedSkills) {
+    const match = skills.find((s) => s.name === name);
+    if (!match) {
+      console.error(chalk.red(`Unknown skill: "${name}". Run "npx @istmx/skills --list" to see available skills.`));
+      process.exit(1);
+    }
+    selectedSkills.push(match);
+  }
+
+  let installScope = flags.global ? 'global' : flags.project ? 'project' : null;
+  if (!installScope) {
+    const scopeAnswer = await prompts({
+      type: 'select',
+      name: 'scope',
+      message: 'Where should the skill(s) be installed?',
+      choices: [
+        { title: `Project (${path.join(process.cwd(), '.agents', 'skills')})`, value: 'project' },
+        { title: `Global  (${path.join(os.homedir(), '.agents', 'skills')})`, value: 'global' }
+      ]
+    });
+
+    if (!scopeAnswer.scope) {
+      console.log(chalk.red('\nInstallation cancelled.'));
+      process.exit(1);
+    }
+    installScope = scopeAnswer.scope;
+  }
+
+  const baseDir = installScope === 'global' ? os.homedir() : process.cwd();
+  const targetSkillsDir = path.join(baseDir, '.agents', 'skills');
+
+  await fs.mkdir(targetSkillsDir, { recursive: true });
+  console.log(chalk.cyan(`\n⚙ Installing into ${targetSkillsDir}...\n`));
+
+  for (const skill of selectedSkills) {
+    const dest = path.join(targetSkillsDir, skill.name);
+    await fs.rm(dest, { recursive: true, force: true });
+    await fs.cp(skill.sourcePath, dest, { recursive: true });
+    console.log(chalk.green(`  ✓ Installed ${chalk.bold(skill.name)} → ${dest}`));
+  }
+
+  console.log(chalk.bold.magenta('\n✨ Done! Your AI agent can now use the installed skill(s).\n'));
+}
+
+main().catch((err) => {
   console.error(chalk.red('Error during installation:'), err);
   process.exit(1);
 });
