@@ -2,7 +2,7 @@
 
 All notable changes to `@istmx/skills` are documented in this file.
 
-## [3.0.0] - 2026-12-04
+## [3.0.1] - 2026-12-04
 
 ### Breaking Changes
 - **Removed UI / Design / Root Router Skills**: Removed `istm/`, `istm-design/`, `istm-animate/`, `istm-awwward-designer/`, and `istm-system-design/`.

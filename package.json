@@ -1,6 +1,6 @@
 {
   "name": "@istmx/skills",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Modular backend, architecture, systems, and engineering workflow skills for AI coding agents. Install individual skills into .agents/skills/ — https://skills.istmx.xyz",
   "type": "module",
   "bin": "bin/cli.js",
